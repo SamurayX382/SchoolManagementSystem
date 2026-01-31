@@ -1,0 +1,148 @@
+CREATE DATABASE ColegioBD;
+GO
+
+USE ColegioBD;
+GO
+
+-- ============================================
+-- MÓDULO 1: USUARIOS Y PERFILES (Especialización)
+-- ============================================
+
+CREATE TABLE usuarios (
+    id_usuario INT IDENTITY(1,1) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    email VARCHAR(120) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    rol VARCHAR(20) NOT NULL CHECK (rol IN ('administrador','profesor','estudiante')),
+    estado VARCHAR(10) DEFAULT 'activo' CHECK (estado IN ('activo','inactivo')),
+    fecha_creacion DATETIME DEFAULT GETDATE()
+);
+
+CREATE TABLE profesores (
+    id_profesor INT PRIMARY KEY,
+    especialidad VARCHAR(100),
+    FOREIGN KEY (id_profesor) REFERENCES usuarios(id_usuario)
+);
+
+CREATE TABLE estudiantes (
+    id_estudiante INT PRIMARY KEY,
+    matricula VARCHAR(50) UNIQUE NOT NULL,
+    grado VARCHAR(20) NOT NULL,
+    FOREIGN KEY (id_estudiante) REFERENCES usuarios(id_usuario)
+);
+
+CREATE TABLE administradores (
+    id_administrador INT PRIMARY KEY,
+    descripcion TEXT,
+    FOREIGN KEY (id_administrador) REFERENCES usuarios(id_usuario)
+);
+
+-- ============================================
+-- MÓDULO 2: CURSOS Y EVALUACIONES
+-- ============================================
+
+-- modifique(quite el id del profe y el anio)
+CREATE TABLE cursos (
+    id_curso INT IDENTITY(1,1) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    area VARCHAR(50)
+);
+
+CREATE TABLE curso_estudiante (
+    id_curso INT,
+    id_estudiante INT,
+    PRIMARY KEY (id_curso, id_estudiante),
+    FOREIGN KEY (id_curso) REFERENCES cursos(id_curso),
+    FOREIGN KEY (id_estudiante) REFERENCES estudiantes(id_estudiante)
+);
+
+-- agregue esta tabla para una mejor relacion
+CREATE TABLE curso_profesor (
+    id_curso INT NOT NULL,
+    id_profesor INT NOT NULL,
+    fecha_asignacion DATE DEFAULT GETDATE(),
+    PRIMARY KEY (id_curso, id_profesor),
+    FOREIGN KEY (id_curso) REFERENCES cursos(id_curso),
+    FOREIGN KEY (id_profesor) REFERENCES profesores(id_profesor)
+);
+
+CREATE TABLE evaluaciones (
+    id_evaluacion INT IDENTITY(1,1) PRIMARY KEY,
+    id_curso INT NOT NULL,
+    titulo VARCHAR(100) NOT NULL,
+    tipo VARCHAR(20) NOT NULL CHECK (tipo IN ('examen','tarea','proyecto','quiz')),
+    fecha DATE NOT NULL,
+    puntaje_maximo DECIMAL(5,2) NOT NULL,
+    porcentaje DECIMAL(5,2) NOT NULL 
+        CHECK (porcentaje > 0 AND porcentaje <= 100),
+    FOREIGN KEY (id_curso) REFERENCES cursos(id_curso)
+);
+
+CREATE TABLE archivos_evaluacion (
+    id_archivo INT IDENTITY(1,1) PRIMARY KEY,
+    id_evaluacion INT NOT NULL,
+    nombre_original VARCHAR(255) NOT NULL,
+    ruta_archivo VARCHAR(500) NOT NULL,
+    tipo_archivo VARCHAR(50),
+    fecha_subida DATETIME DEFAULT GETDATE(),
+    FOREIGN KEY (id_evaluacion) REFERENCES evaluaciones(id_evaluacion)
+);
+
+CREATE TABLE notas (
+    id_nota INT IDENTITY(1,1) PRIMARY KEY,
+    id_evaluacion INT NOT NULL,
+    id_estudiante INT NOT NULL,
+    puntaje_obtenido DECIMAL(5,2) NOT NULL,
+    fecha_registro DATETIME DEFAULT GETDATE(),
+    FOREIGN KEY (id_evaluacion) REFERENCES evaluaciones(id_evaluacion),
+    FOREIGN KEY (id_estudiante) REFERENCES estudiantes(id_estudiante)
+);
+
+-- ============================================
+-- MÓDULO 3: LOGÍSTICA Y CONTROL
+-- ============================================
+
+CREATE TABLE asistencia (
+    id_asistencia INT IDENTITY(1,1) PRIMARY KEY,
+    id_curso INT NOT NULL,
+    id_estudiante INT NOT NULL,
+    fecha DATE NOT NULL,
+    estado VARCHAR(10) NOT NULL CHECK (estado IN ('Presente', 'Ausente', 'Tardanza')),
+    fecha_registro DATETIME DEFAULT GETDATE(),
+    UNIQUE (id_curso, id_estudiante, fecha),
+    FOREIGN KEY (id_curso) REFERENCES cursos(id_curso),
+    FOREIGN KEY (id_estudiante) REFERENCES estudiantes(id_estudiante)
+);
+
+CREATE TABLE aulas (
+    id_aula INT IDENTITY(1,1) PRIMARY KEY,
+    nombre VARCHAR(50) UNIQUE NOT NULL,
+    capacidad INT NOT NULL,
+    tipo VARCHAR(50) CHECK (tipo IN ('Clase General', 'Laboratorio', 'Auditorio')),
+    estado VARCHAR(10) DEFAULT 'Disponible' CHECK (estado IN ('Disponible', 'Ocupado', 'Mantenimiento'))
+);
+
+CREATE TABLE horarios_clase (
+    id_horario INT IDENTITY(1,1) PRIMARY KEY,
+    id_curso INT NOT NULL,
+    id_aula INT NOT NULL,
+    dia_semana VARCHAR(100) NOT NULL, -- permite múltiples días separados por coma
+    hora_inicio TIME NOT NULL,
+    hora_fin TIME NOT NULL,
+    UNIQUE (id_aula, dia_semana, hora_inicio, hora_fin),
+    FOREIGN KEY (id_curso) REFERENCES cursos(id_curso),
+    FOREIGN KEY (id_aula) REFERENCES aulas(id_aula)
+);
+GO
+
+CREATE TABLE banners (
+    id_banner INT IDENTITY(1,1) PRIMARY KEY,
+    titulo VARCHAR(100),
+    descripcion TEXT,
+    ruta_imagen VARCHAR(500) NOT NULL,
+    fecha_inicio DATE,
+    fecha_fin DATE,
+    estado VARCHAR(10) DEFAULT 'activo' CHECK (estado IN ('activo','inactivo'))
+);

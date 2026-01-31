@@ -1,0 +1,52 @@
+﻿@model List<Colegio.BL.BE.EvaluacionBE>
+@{
+    ViewData["Title"] = "Evaluaciones del Curso";
+}
+
+<h2>Evaluaciones del Curso</h2>
+
+<a asp-controller="ProfesorHome"
+   asp-action="VerDetalle"
+   asp-route-id="@ViewBag.IdCurso"
+   class="btn btn-secondary mb-3">
+    Volver a Alumnos
+</a>
+
+<!-- Botón para crear nueva evaluación -->
+<a asp-controller="ProfesorHome"
+   asp-action="CreateEvaluacion"
+   asp-route-idCurso="@ViewBag.IdCurso"
+   class="btn btn-success mb-3">
+    Nueva Evaluación
+</a>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">No hay evaluaciones registradas en este curso.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Tipo</th>
+                <th>Fecha</th>
+                <th>Puntaje Máximo</th>
+                <th>Porcentaje</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var eval in Model)
+            {
+                <tr>
+                    <td>@eval.titulo</td>
+                    <td>@eval.tipo</td>
+                    <td>@eval.fecha.ToShortDateString()</td>
+                    <td>@eval.puntajeMaximo</td>
+                    <td>@eval.porcentaje</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

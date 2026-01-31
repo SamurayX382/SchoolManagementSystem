@@ -1,0 +1,55 @@
+﻿@model Colegio.BL.BE.EvaluacionBE
+@{
+    ViewData["Title"] = "Nueva Evaluación";
+}
+
+<h2>Nueva Evaluación</h2>
+
+<form asp-action="CreateEvaluacion" method="post">
+    <!-- Identificador del curso -->
+    <input type="hidden" asp-for="cursoBE.cursoID" />
+
+    <!-- Mostrar info del curso (solo lectura) -->
+    <!-- Si tu validación del modelo exige que se envíe nombre/area, envíalos ocultos -->
+    <input type="hidden" asp-for="cursoBE.nombre" />
+    <input type="hidden" asp-for="cursoBE.area" />
+    <input type="hidden" asp-for="cursoBE.descripcion" />
+
+    <div class="mb-3">
+        <label asp-for="titulo" class="form-label"></label>
+        <input asp-for="titulo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="descripcion" class="form-label"></label>
+        <textarea asp-for="descripcion" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="tipo" class="form-label"></label>
+        <select asp-for="tipo" class="form-select">
+            <option value="Examen">Examen</option>
+            <option value="Tarea">Tarea</option>
+            <option value="Proyecto">Proyecto</option>
+            <option value="Quiz">Quiz</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="fecha" class="form-label"></label>
+        <input asp-for="fecha" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="puntajeMaximo" class="form-label"></label>
+        <input asp-for="puntajeMaximo" type="number" step="0.01" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="porcentaje" class="form-label"></label>
+        <input asp-for="porcentaje" type="number" step="0.01" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Evaluaciones" asp-route-idCurso="@Model.cursoBE.cursoID" class="btn btn-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,62 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    var gestionControllers = new[]
+    {
+        "Banner",
+        "Curso",
+        "Administrador",
+        "Estudiante",
+        "Profesor",
+        "Aula",
+        "HorarioClase",
+        "CursoEstudiante",
+        "CursoProfesor"
+    };
+
+    bool isGestionActive =
+        currentAction == "Gestion" ||
+        gestionControllers.Contains(currentController);
+}
+
+<div class="sidebar-admin">
+
+    <a asp-controller="AdministradorHome" asp-action="Inicio"
+       class="d-flex justify-content-center align-items-center mb-3 mt-3 text-white text-decoration-none">
+        <span class="fs-4 fw-bold">Panel Admin</span>
+    </a>
+
+    <hr class="text-white">
+
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item">
+            <a asp-controller="AdministradorHome" asp-action="Inicio"
+               class="nav-link text-white @(currentAction == "Inicio" ? "active" : "")">
+                Inicio
+            </a>
+        </li>
+
+        <li>
+            <a asp-controller="AdministradorHome" asp-action="Gestion"
+               class="nav-link text-white @(isGestionActive ? "active" : "")">
+                Gestión
+            </a>
+        </li>
+
+        <li>
+            <a asp-controller="AdministradorHome" asp-action="Perfil"
+               class="nav-link text-white @(currentAction == "Perfil" ? "active" : "")">
+                Perfil
+            </a>
+        </li>
+
+        <li>
+            <a asp-controller="Login" asp-action="Logout"
+               class="nav-link text-danger fw-bold">
+                Cerrar Sesión
+            </a>
+        </li>
+    </ul>
+</div>
+

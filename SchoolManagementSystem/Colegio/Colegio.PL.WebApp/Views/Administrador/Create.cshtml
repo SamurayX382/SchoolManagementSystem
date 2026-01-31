@@ -1,0 +1,89 @@
+﻿@model Colegio.BL.BE.AdministradorBE
+@{
+    ViewData["Title"] = "Agregar Administrador";
+}
+
+<h2 class="mb-4">Agregar Administrador</h2>
+
+<!-- Bloque de alerta para mostrar todos los errores de ModelState -->
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<form asp-action="Create" method="post" class="needs-validation" novalidate>
+    <!-- Datos de Usuario -->
+    <div class="mb-3">
+        <label asp-for="usuarioBE.nombres" class="form-label">Nombres</label>
+        <input asp-for="usuarioBE.nombres" class="form-control" />
+        <span asp-validation-for="usuarioBE.nombres" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="usuarioBE.apellidos" class="form-label">Apellidos</label>
+        <input asp-for="usuarioBE.apellidos" class="form-control" />
+        <span asp-validation-for="usuarioBE.apellidos" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="usuarioBE.email" class="form-label">Email</label>
+        <input asp-for="usuarioBE.email" class="form-control" type="email" />
+        <span asp-validation-for="usuarioBE.email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="usuarioBE.password" class="form-label">Contraseña</label>
+        <div class="input-group">
+            <input asp-for="usuarioBE.password" class="form-control" type="password" id="passwordInput" />
+            <button type="button" class="btn btn-outline-secondary" onclick="togglePassword()">
+                <i class="bi bi-eye" id="toggleIcon"></i>
+            </button>
+        </div>
+        <span asp-validation-for="usuarioBE.password" class="text-danger"></span>
+    </div>
+
+    <!-- Estado -->
+    <div class="mb-3">
+        <label asp-for="usuarioBE.estado" class="form-label">Estado</label>
+        <select asp-for="usuarioBE.estado" class="form-select">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+        </select>
+        <span asp-validation-for="usuarioBE.estado" class="text-danger"></span>
+    </div>
+
+    <!-- Datos específicos de Administrador -->
+    <div class="mb-3">
+        <label asp-for="descripcion" class="form-label">Descripción</label>
+        <textarea asp-for="descripcion" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="descripcion" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+<script>
+    function togglePassword() {
+        const input = document.getElementById("passwordInput");
+        const icon = document.getElementById("toggleIcon");
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+        }
+    }
+</script>

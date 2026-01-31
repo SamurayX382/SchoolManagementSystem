@@ -1,0 +1,52 @@
+﻿@model Colegio.BL.BE.CursoProfesorBE
+@{
+    ViewData["Title"] = "Asignar Profesor a Curso";
+}
+
+<h2 class="mb-4">Asignar Profesor a Curso</h2>
+
+<!-- Bloque de alerta para mostrar todos los errores de ModelState -->
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<form asp-action="Create" method="post" class="needs-validation" novalidate>
+    <!-- Selección de Curso -->
+    <div class="mb-3">
+        <label asp-for="IdCurso" class="form-label">Curso</label>
+        <select asp-for="IdCurso" class="form-select" asp-items="ViewBag.Cursos">
+            <option value="">-- Seleccione un curso --</option>
+        </select>
+        <span asp-validation-for="IdCurso" class="text-danger"></span>
+    </div>
+
+    <!-- Selección de Profesor -->
+    <div class="mb-3">
+        <label asp-for="IdProfesor" class="form-label">Profesor</label>
+        <select asp-for="IdProfesor" class="form-select" asp-items="ViewBag.Profesores">
+            <option value="">-- Seleccione un profesor --</option>
+        </select>
+        <span asp-validation-for="IdProfesor" class="text-danger"></span>
+    </div>
+
+    <!-- Fecha de Asignación -->
+    <div class="mb-3">
+        <label asp-for="FechaAsignacion" class="form-label">Fecha de Asignación</label>
+        <input asp-for="FechaAsignacion" class="form-control" type="date" />
+        <span asp-validation-for="FechaAsignacion" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+

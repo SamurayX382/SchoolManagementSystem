@@ -1,0 +1,79 @@
+﻿@model Colegio.BL.BE.BannerBE
+@{
+    ViewData["Title"] = "Editar Banner";
+}
+
+<h2 class="mb-4">Editar Banner</h2>
+
+<!-- Bloque de alerta para mostrar todos los errores de ModelState -->
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+    <input type="hidden" asp-for="IdBanner" />
+
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Imagen actual</label><br />
+        <img src="@Model.RutaImagen" alt="@Model.Titulo" style="max-height: 200px; object-fit: cover;" class="mb-3 border" />
+    </div>
+
+    <div class="mb-3">
+        <label for="ImagenFile" class="form-label">Nueva Imagen (opcional)</label>
+        <input type="file" name="ImagenFile" class="form-control" id="ImagenFile"
+               accept=".jpg,.jpeg,.png" />
+        @{
+            var imagenError = ViewData.ModelState.ContainsKey("ImagenFile")
+            ? ViewData.ModelState["ImagenFile"]?.Errors.FirstOrDefault()?.ErrorMessage
+            : null;
+        }
+        @if (!string.IsNullOrEmpty(imagenError))
+        {
+            <span class="text-danger">@imagenError</span>
+        }
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="FechaInicio" class="form-label"></label>
+            <input asp-for="FechaInicio" type="date" class="form-control" />
+            <span asp-validation-for="FechaInicio" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="FechaFin" class="form-label"></label>
+            <input asp-for="FechaFin" type="date" class="form-control" />
+            <span asp-validation-for="FechaFin" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" asp-items="ViewBag.Estados" class="form-select"></select>
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-success">Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

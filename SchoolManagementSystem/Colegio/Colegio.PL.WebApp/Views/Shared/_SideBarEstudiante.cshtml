@@ -1,0 +1,51 @@
+﻿@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<div class="sidebar-student">
+
+    <a asp-controller="EstudianteHome" asp-action="Inicio"
+       class="d-flex justify-content-center align-items-center mb-3 mt-3 text-white text-decoration-none">
+        <span class="fs-4 fw-bold">Panel Estudiante</span>
+    </a>
+
+    <hr class="text-white">
+
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item">
+            <a asp-controller="EstudianteHome" asp-action="Inicio"
+               class="nav-link text-white @(currentAction == "Inicio" ? "active" : "")">
+                Inicio
+            </a>
+        </li>
+
+        <li>
+            <a asp-controller="EstudianteHome" asp-action="Cursos"
+               class="nav-link text-white @(currentAction == "Cursos" ? "active" : "")">
+                Cursos
+            </a>
+        </li>
+
+        <li>
+            <a asp-controller="EstudianteHome" asp-action="Notas"
+               class="nav-link text-white @(currentAction == "Notas" ? "active" : "")">
+                Notas
+            </a>
+        </li>
+
+        <li>
+            <a asp-controller="EstudianteHome" asp-action="Perfil"
+               class="nav-link text-white @(currentAction == "Perfil" ? "active" : "")">
+                Perfil
+            </a>
+        </li>
+
+        <li>
+            <a asp-controller="EstudianteHome" asp-action="CerrarSesion"
+               class="nav-link text-danger fw-bold">
+                Cerrar Sesión
+            </a>
+        </li>
+    </ul>
+</div>
+

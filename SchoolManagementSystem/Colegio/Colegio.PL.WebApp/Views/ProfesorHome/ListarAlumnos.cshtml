@@ -1,0 +1,56 @@
+﻿@model List<Colegio.BL.BE.EstudianteBE>
+@{
+    ViewData["Title"] = "Lista del Alumnos";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary fw-bold">Lista del Curso</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            No hay alumnos registrados en este curso.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th class="fw-bold">ID Alumno</th>
+                    <th class="fw-bold">Nombre Completo</th>
+                    <th class="text-center fw-bold">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var alumno in Model)
+                {
+                    var nombreCompleto = alumno.usuariosBE != null
+                    ? alumno.usuariosBE.nombres + " " + alumno.usuariosBE.apellidos
+                    : "Sin nombre";
+
+                    <tr>
+                        <td><strong>@alumno.estudianteID</strong></td>
+                        <td>@nombreCompleto</td>
+                        <td class="text-center">
+                            <a asp-controller="ProfesorHome"
+                               asp-action="CreateNota"
+                               asp-route-idCurso="@ViewBag.IdCurso"
+                               asp-route-idEstudiante="@alumno.estudianteID"
+                               class="btn btn-sm btn-success me-2">
+                                Poner Nota
+                            </a>
+                            <a asp-controller="ProfesorHome"
+                               asp-action="VerNotas"
+                               asp-route-idCurso="@ViewBag.IdCurso"
+                               asp-route-idEstudiante="@alumno.estudianteID"
+                               class="btn btn-sm btn-primary">
+                                Ver Notas
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

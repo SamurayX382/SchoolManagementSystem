@@ -1,0 +1,1114 @@
+USE ColegioBD
+GO
+
+-- ACTUALIZAR ADMINISTRADOR
+CREATE OR ALTER PROCEDURE USP_Actualizar_Administrador
+    @UsuarioID      INT,
+    @Nombre         VARCHAR(100),
+    @Apellido       VARCHAR(100),
+    @Email          VARCHAR(120),
+    @Estado         VARCHAR(10),
+    @AdministradorID INT,
+    @Descripcion    VARCHAR(200)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Actualizar datos comunes del usuario
+    UPDATE usuarios
+    SET nombre = @Nombre,
+        apellido = @Apellido,
+        email = @Email,
+        estado = @Estado
+    WHERE id_usuario = @UsuarioID;
+
+    -- Actualizar datos específicos del administrador
+    UPDATE administradores
+    SET descripcion = @Descripcion
+    WHERE id_administrador = @AdministradorID;
+
+    -- Confirmar éxito
+    SELECT 1;
+END
+GO
+
+-- ACTUALIZAR ARCHIVO-EVALUACION
+CREATE OR ALTER PROC USP_Actualizar_ArchivoEvaluacion
+    @IdArchivo INT,
+    @IdEvaluacion INT,
+    @NombreOriginal VARCHAR(255),
+    @RutaArchivo VARCHAR(500),
+    @TipoArchivo VARCHAR(50),
+    @FechaSubida DATETIME
+AS
+BEGIN
+    UPDATE archivos_evaluacion
+    SET id_evaluacion = @IdEvaluacion,
+        nombre_original = @NombreOriginal,
+        ruta_archivo = @RutaArchivo,
+        tipo_archivo = @TipoArchivo,
+        fecha_subida = @FechaSubida
+    WHERE id_archivo = @IdArchivo;
+END
+GO
+
+-- ACTUALIZAR ASISTENCIA
+CREATE OR ALTER PROCEDURE USP_Actualizar_Asistencia
+    @AsistenciaID INT,
+    @IdCurso INT,
+    @IdEstudiante INT,
+    @Fecha DATE,
+    @Estado VARCHAR(10),
+    @FechaRegistro DATETIME
+AS
+BEGIN
+    UPDATE asistencia
+    SET id_curso = @IdCurso,
+        id_estudiante = @IdEstudiante,
+        fecha = @Fecha,
+        estado = @Estado,
+        fecha_registro = @FechaRegistro
+    WHERE id_asistencia = @AsistenciaID;
+END
+GO
+
+-- ACTUALIZAR AULA
+CREATE OR ALTER PROCEDURE USP_Actualizar_Aula
+    @AulaID INT,
+    @Nombre VARCHAR(50),
+    @Capacidad INT,
+    @Tipo VARCHAR(50),
+    @Estado VARCHAR(10)
+AS
+BEGIN
+    UPDATE aulas
+    SET nombre = @Nombre,
+        capacidad = @Capacidad,
+        tipo = @Tipo,
+        estado = @Estado
+    WHERE id_aula = @AulaID;
+END
+GO
+
+-- ACTUALIZAR BANNER
+CREATE OR ALTER PROC USP_Actualizar_Banner
+    @IdBanner INT,
+    @Titulo VARCHAR(100),
+    @Descripcion TEXT,
+    @RutaImagen VARCHAR(500),
+    @FechaInicio DATE = NULL,
+    @FechaFin DATE = NULL,
+    @Estado VARCHAR(10) = 'activo'
+AS
+BEGIN
+    UPDATE banners
+    SET titulo = @Titulo,
+        descripcion = @Descripcion,
+        ruta_imagen = @RutaImagen,
+        fecha_inicio = @FechaInicio,
+        fecha_fin = @FechaFin,
+        estado = @Estado
+    WHERE id_banner = @IdBanner;
+END
+GO
+
+-- ACTUALIZAR CURSO
+CREATE OR ALTER PROCEDURE USP_Actualizar_Curso
+    @CursoID INT,
+    @Nombre VARCHAR(100),
+    @Descripcion TEXT,
+    @Area VARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE cursos
+    SET nombre = @Nombre,
+        descripcion = @Descripcion,
+        area = @Area
+    WHERE id_curso = @CursoID;
+END
+GO
+
+-- ACTUALIZAR ESTUDIANTE
+CREATE OR ALTER PROCEDURE USP_Actualizar_Estudiante
+    @UsuarioID   INT,
+    @Nombre      VARCHAR(100),
+    @Apellido    VARCHAR(100),
+    @Email       VARCHAR(120),
+    @Estado      VARCHAR(10),
+    @EstudianteID INT,
+    @Matricula   VARCHAR(50),
+    @Grado       VARCHAR(20)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Actualizar datos comunes del usuario
+    UPDATE usuarios
+    SET nombre = @Nombre,
+        apellido = @Apellido,
+        email = @Email,
+        estado = @Estado
+    WHERE id_usuario = @UsuarioID;
+
+    -- Actualizar datos específicos del estudiante
+    UPDATE estudiantes
+    SET matricula = @Matricula,
+        grado = @Grado
+    WHERE id_estudiante = @EstudianteID;
+
+    -- Confirmar éxito
+    SELECT 1;
+END
+GO
+
+-- ACTUALIZAR EVALUACION
+CREATE OR ALTER PROC USP_Actualizar_Evaluacion
+    @EvaluacionID INT,
+    @IdCurso INT,
+    @Titulo VARCHAR(100),
+    @Descripcion VARCHAR(500),
+    @Tipo VARCHAR(20),
+    @Fecha DATE,
+    @PuntajeMaximo DECIMAL(5,2),
+    @Porcentaje DECIMAL(5,2)
+AS
+BEGIN
+    UPDATE evaluaciones
+    SET id_curso = @IdCurso,
+        titulo = @Titulo,
+        descripcion = @Descripcion,
+        tipo = @Tipo,
+        fecha = @Fecha,
+        puntaje_maximo = @PuntajeMaximo,
+        porcentaje = @Porcentaje
+    WHERE id_evaluacion = @EvaluacionID;
+END
+GO
+
+-- ACTUALIZAR HORARIOCLASE
+CREATE OR ALTER PROC USP_Actualizar_HorarioClase
+    @HorarioID INT,
+    @IdCurso INT,
+    @IdAula INT,
+    @DiasSemana VARCHAR(100),
+    @HoraInicio TIME,
+    @HoraFin TIME
+AS
+BEGIN
+    UPDATE horarios_clase
+    SET id_curso = @IdCurso,
+        id_aula = @IdAula,
+        dia_semana = @DiasSemana,
+        hora_inicio = @HoraInicio,
+        hora_fin = @HoraFin
+    WHERE id_horario = @HorarioID;
+
+    SELECT 1;
+END
+GO
+
+-- ACTUALIZAR NOTA
+CREATE OR ALTER PROCEDURE USP_Actualizar_Nota
+    @NotaID INT,
+    @IdEvaluacion INT,
+    @IdEstudiante INT,
+    @PuntajeObtenido DECIMAL(5,2),
+    @FechaRegistro DATETIME
+AS
+BEGIN
+    UPDATE notas
+    SET id_evaluacion = @IdEvaluacion,
+        id_estudiante = @IdEstudiante,
+        puntaje_obtenido = @PuntajeObtenido,
+        fecha_registro = @FechaRegistro
+    WHERE id_nota = @NotaID;
+END
+GO
+
+-- ACTUALIZAR PROFESOR
+CREATE OR ALTER PROCEDURE USP_Actualizar_Profesor
+    @UsuarioID    INT,
+    @Nombre       VARCHAR(100),
+    @Apellido     VARCHAR(100),
+    @Email        VARCHAR(120),
+    @Estado       VARCHAR(10),
+    @ProfesorID   INT,
+    @Especialidad VARCHAR(100)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE usuarios
+    SET nombre  = @Nombre,
+        apellido= @Apellido,
+        email   = @Email,
+        estado  = @Estado
+    WHERE id_usuario = @UsuarioID;
+
+    UPDATE profesores
+    SET especialidad = @Especialidad
+    WHERE id_profesor = @ProfesorID;
+
+    SELECT 1; -- confirmación
+END
+GO
+
+-- ACTUALIZAR USUARIO
+CREATE OR ALTER PROCEDURE USP_Actualizar_Usuario
+    @UsuarioID   INT,
+    @Nombre      VARCHAR(100),
+    @Apellido    VARCHAR(100),
+    @Email       VARCHAR(120),
+    @Estado      VARCHAR(10)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    UPDATE usuarios
+    SET nombre = @Nombre,
+        apellido = @Apellido,
+        email = @Email,
+	estado = @Estado
+    WHERE id_usuario = @UsuarioID;
+END
+GO
+
+-- ELIMINAR ADMINISTRADOR
+CREATE OR ALTER PROCEDURE USP_Eliminar_Administrador
+    @AdministradorID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Primero borro de administradores
+    DELETE FROM administradores 
+    WHERE id_administrador = @AdministradorID;
+
+    -- Luego borro de usuarios
+    DELETE FROM usuarios 
+    WHERE id_usuario = @AdministradorID;
+END
+GO
+
+-- ELIMINAR ARCHIVO-EVALUACION
+CREATE OR ALTER PROC USP_Eliminar_ArchivoEvaluacion
+    @IdArchivo INT
+AS
+BEGIN
+    DELETE FROM archivos_evaluacion
+    WHERE id_archivo = @IdArchivo;
+END
+GO
+
+-- ELIMINAR ASISTENCIA
+CREATE OR ALTER PROCEDURE USP_Eliminar_Asistencia
+    @AsistenciaID INT
+AS
+BEGIN
+    DELETE FROM asistencia
+    WHERE id_asistencia = @AsistenciaID;
+END
+GO
+
+-- ELIMINAR AULA
+CREATE OR ALTER PROCEDURE USP_Eliminar_Aula
+    @AulaID INT
+AS
+BEGIN
+    DELETE FROM aulas
+    WHERE id_aula = @AulaID;
+END
+GO
+
+-- ELIMINAR BANNER
+CREATE OR ALTER PROC USP_Eliminar_Banner
+    @IdBanner INT
+AS
+BEGIN
+    DELETE FROM banners
+    WHERE id_banner = @IdBanner;
+END
+GO
+
+-- ELIMINAR CURSO
+CREATE OR ALTER PROCEDURE USP_Eliminar_Curso
+    @CursoID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DELETE FROM cursos
+    WHERE id_curso = @CursoID;
+END
+GO
+
+-- ELIMINAR CURSO-ESTUDIANTE
+CREATE OR ALTER PROCEDURE USP_Eliminar_CursoEstudiante
+    @IdCurso INT,
+    @IdEstudiante INT
+AS
+BEGIN
+    DELETE FROM curso_estudiante
+    WHERE id_curso = @IdCurso
+      AND id_estudiante = @IdEstudiante;
+END
+GO
+
+-- ELIMINAR CURSO-PROFESOR
+CREATE OR ALTER PROCEDURE USP_Eliminar_CursoProfesor
+    @IdCurso INT,
+    @IdProfesor INT
+AS
+BEGIN
+    DELETE FROM curso_profesor
+    WHERE id_curso = @IdCurso
+      AND id_profesor = @IdProfesor;
+END
+GO
+
+-- ELIMINAR ESTUDIANTE
+CREATE OR ALTER PROCEDURE USP_Eliminar_Estudiante
+    @EstudianteID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Primero borro de estudiantes
+    DELETE FROM estudiantes WHERE id_estudiante = @EstudianteID;
+
+    -- Luego borro de usuarios
+    DELETE FROM usuarios WHERE id_usuario = @EstudianteID;
+END
+GO
+
+-- ELIMINAR EVALUACION
+CREATE OR ALTER PROC USP_Eliminar_Evaluacion
+    @EvaluacionID INT
+AS
+BEGIN
+    DELETE FROM evaluaciones
+    WHERE id_evaluacion = @EvaluacionID;
+END
+GO
+
+-- ELIMINAR HORARIOCLASE
+CREATE OR ALTER PROC USP_Eliminar_HorarioClase
+    @HorarioID INT
+AS
+BEGIN
+    DELETE FROM horarios_clase
+    WHERE id_horario = @HorarioID;
+END
+GO
+
+-- ELIMINAR NOTA
+CREATE OR ALTER PROCEDURE USP_Eliminar_Nota
+    @NotaID INT
+AS
+BEGIN
+    DELETE FROM notas
+    WHERE id_nota = @NotaID;
+END
+GO
+
+-- ELIMINAR PROFESOR
+CREATE OR ALTER PROCEDURE USP_Eliminar_Profesor
+    @ProfesorID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Primero borro de la tabla profesores
+    DELETE FROM profesores 
+    WHERE id_profesor = @ProfesorID;
+
+    -- Luego borro de la tabla usuarios
+    DELETE FROM usuarios 
+    WHERE id_usuario = @ProfesorID;
+END
+GO
+
+-- ELIMINAR USUARIO
+CREATE OR ALTER PROCEDURE USP_Eliminar_Usuario
+    @UsuarioID INT
+AS
+BEGIN
+    SET NOCOUNT ON
+
+    DELETE FROM usuarios
+    WHERE id_usuario = @UsuarioID;
+END
+GO
+
+-- INSERTAR ADMINISTRADOR
+CREATE OR ALTER PROCEDURE USP_Insertar_Administrador
+    @Nombre       VARCHAR(100),
+    @Apellido     VARCHAR(100),
+    @Email        VARCHAR(120),
+    @PasswordHash VARCHAR(255),
+    @Rol          VARCHAR(20),
+    @Estado       VARCHAR(10),
+    @Descripcion  VARCHAR(200)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Insertar en usuarios
+    INSERT INTO usuarios (nombre, apellido, email, password_hash, rol, estado, fecha_creacion)
+    VALUES (@Nombre, @Apellido, @Email, @PasswordHash, @Rol, @Estado, GETDATE());
+
+    DECLARE @NuevoID INT = SCOPE_IDENTITY();
+
+    -- Insertar en administradores
+    INSERT INTO administradores (id_administrador, descripcion)
+    VALUES (@NuevoID, @Descripcion);
+
+    SELECT @NuevoID AS NuevoID;
+END
+GO
+
+-- INSERTAR ARCHIVOEVALUACION
+CREATE OR ALTER PROC USP_Insertar_ArchivoEvaluacion
+    @IdEvaluacion INT,
+    @NombreOriginal VARCHAR(255),
+    @RutaArchivo VARCHAR(500),
+    @TipoArchivo VARCHAR(50),
+    @FechaSubida DATETIME
+AS
+BEGIN
+    INSERT INTO archivos_evaluacion (id_evaluacion, nombre_original, ruta_archivo, tipo_archivo, fecha_subida)
+    VALUES (@IdEvaluacion, @NombreOriginal, @RutaArchivo, @TipoArchivo, @FechaSubida);
+
+    SELECT SCOPE_IDENTITY() AS NuevoID;
+END
+GO
+
+-- INSERTAR ASISTENCIA
+CREATE OR ALTER PROCEDURE USP_Insertar_Asistencia
+    @IdCurso INT,
+    @IdEstudiante INT,
+    @Fecha DATE,
+    @Estado VARCHAR(10),
+    @FechaRegistro DATETIME
+AS
+BEGIN
+    INSERT INTO asistencia (id_curso, id_estudiante, fecha, estado, fecha_registro)
+    VALUES (@IdCurso, @IdEstudiante, @Fecha, @Estado, @FechaRegistro);
+
+    -- Devolver el nuevo ID generado
+    SELECT SCOPE_IDENTITY() AS NuevoID;
+END
+GO
+
+-- INSERTAR AULA
+CREATE OR ALTER PROCEDURE USP_Insertar_Aula
+    @Nombre VARCHAR(50),
+    @Capacidad INT,
+    @Tipo VARCHAR(50),
+    @Estado VARCHAR(10)
+AS
+BEGIN
+    INSERT INTO aulas (nombre, capacidad, tipo, estado)
+    VALUES (@Nombre, @Capacidad, @Tipo, @Estado);
+
+    -- Devolver el nuevo ID generado
+    SELECT SCOPE_IDENTITY() AS NuevoID;
+END
+GO
+
+-- INSERTAR BANNER
+CREATE OR ALTER PROC USP_Insertar_Banner
+    @Titulo VARCHAR(100),
+    @Descripcion TEXT,
+    @RutaImagen VARCHAR(500),
+    @FechaInicio DATE = NULL,
+    @FechaFin DATE = NULL,
+    @Estado VARCHAR(10) = 'activo'
+AS
+BEGIN
+    INSERT INTO banners (titulo, descripcion, ruta_imagen, fecha_inicio, fecha_fin, estado)
+    VALUES (@Titulo, @Descripcion, @RutaImagen, @FechaInicio, @FechaFin, @Estado);
+
+    SELECT SCOPE_IDENTITY() AS NuevoID;
+END
+GO
+
+-- INSERTAR CURSO
+CREATE OR ALTER PROCEDURE USP_Insertar_Curso
+    @Nombre VARCHAR(100),
+    @Descripcion TEXT,
+    @Area VARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO cursos (nombre, descripcion, area)
+    VALUES (@Nombre, @Descripcion, @Area);
+
+    -- Retorna el nuevo ID generado
+    SELECT SCOPE_IDENTITY() AS NuevoID;
+END
+GO
+
+-- INSERTAR CURSOESTUDIANTE
+CREATE OR ALTER PROCEDURE USP_Insertar_CursoEstudiante
+    @IdCurso INT,
+    @IdEstudiante INT
+AS
+BEGIN
+    INSERT INTO curso_estudiante (id_curso, id_estudiante)
+    VALUES (@IdCurso, @IdEstudiante);
+END
+GO
+
+-- INSERTAR CURSOPROFESOR
+CREATE OR ALTER PROCEDURE USP_Insertar_CursoProfesor
+    @IdCurso INT,
+    @IdProfesor INT,
+    @FechaAsignacion DATE
+AS
+BEGIN
+    INSERT INTO curso_profesor (id_curso, id_profesor, fecha_asignacion)
+    VALUES (@IdCurso, @IdProfesor, @FechaAsignacion);
+END
+GO
+
+-- INSERTAR ESTUDIANTE
+CREATE OR ALTER PROCEDURE USP_Insertar_Estudiante
+    @Nombre       VARCHAR(100),
+    @Apellido     VARCHAR(100),
+    @Email        VARCHAR(120),
+    @PasswordHash VARCHAR(255),
+    @Rol          VARCHAR(20),
+    @Estado       VARCHAR(10),
+    @Matricula    VARCHAR(50),
+    @Grado        VARCHAR(20)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Insertar en usuarios
+    INSERT INTO usuarios (nombre, apellido, email, password_hash, rol, estado, fecha_creacion)
+    VALUES (@Nombre, @Apellido, @Email, @PasswordHash, @Rol, @Estado, GETDATE());
+
+    DECLARE @NuevoID INT = SCOPE_IDENTITY();
+
+    -- Insertar en estudiantes
+    INSERT INTO estudiantes (id_estudiante, matricula, grado)
+    VALUES (@NuevoID, @Matricula, @Grado);
+
+    SELECT @NuevoID AS NuevoID;
+END
+GO
+
+-- INSERTAR EVALUACION
+CREATE OR ALTER PROC USP_Insertar_Evaluacion
+    @IdCurso INT,
+    @Titulo VARCHAR(100),
+    @Descripcion VARCHAR(500),
+    @Tipo VARCHAR(20),
+    @Fecha DATE,
+    @PuntajeMaximo DECIMAL(5,2),
+    @Porcentaje DECIMAL(5,2)
+AS
+BEGIN
+    INSERT INTO evaluaciones (id_curso, titulo, descripcion, tipo, fecha, puntaje_maximo, porcentaje)
+    VALUES (@IdCurso, @Titulo, @Descripcion, @Tipo, @Fecha, @PuntajeMaximo, @Porcentaje);
+
+    -- Devolver el nuevo ID generado
+    SELECT SCOPE_IDENTITY() AS NuevoID;
+END
+GO
+
+-- INSERTAR HORARIOCLASE
+CREATE OR ALTER PROC USP_Insertar_HorarioClase
+    @IdCurso INT,
+    @IdAula INT,
+    @DiasSemana VARCHAR(100),
+    @HoraInicio TIME,
+    @HoraFin TIME
+AS
+BEGIN
+    INSERT INTO horarios_clase (id_curso, id_aula, dia_semana, hora_inicio, hora_fin)
+    VALUES (@IdCurso, @IdAula, @DiasSemana, @HoraInicio, @HoraFin);
+
+    SELECT SCOPE_IDENTITY() AS NuevoID;
+END
+GO
+
+-- INSERTAR NOTA
+CREATE OR ALTER PROCEDURE USP_Insertar_Nota
+    @IdEvaluacion INT,
+    @IdEstudiante INT,
+    @PuntajeObtenido DECIMAL(5,2),
+    @FechaRegistro DATETIME
+AS
+BEGIN
+    INSERT INTO notas (id_evaluacion, id_estudiante, puntaje_obtenido, fecha_registro)
+    VALUES (@IdEvaluacion, @IdEstudiante, @PuntajeObtenido, @FechaRegistro);
+
+    -- Devolver el nuevo ID generado
+    SELECT SCOPE_IDENTITY() AS NuevoID;
+END
+GO
+
+-- INSERTAR PROFESOR
+CREATE OR ALTER PROCEDURE USP_Insertar_Profesor
+    @Nombre       VARCHAR(100),
+    @Apellido     VARCHAR(100),
+    @Email        VARCHAR(120),
+    @PasswordHash VARCHAR(255),
+    @Rol          VARCHAR(20),
+    @Estado       VARCHAR(10),
+    @Especialidad VARCHAR(100)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Insertar en usuarios
+    INSERT INTO usuarios (nombre, apellido, email, password_hash, rol, estado, fecha_creacion)
+    VALUES (@Nombre, @Apellido, @Email, @PasswordHash, @Rol, @Estado, GETDATE());
+
+    DECLARE @NuevoID INT = SCOPE_IDENTITY();
+
+    -- Insertar en profesores
+    INSERT INTO profesores (id_profesor, especialidad)
+    VALUES (@NuevoID, @Especialidad);
+
+    SELECT @NuevoID AS NuevoID;
+END
+GO
+
+-- LISTAR ADMINISTRADORES
+CREATE OR ALTER PROCEDURE USP_Listar_Administradores
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        a.id_administrador,
+        a.descripcion,
+        u.nombre,
+        u.apellido,
+        u.email,
+        u.estado,
+        u.fecha_creacion,
+	u.id_usuario
+    FROM administradores a
+    INNER JOIN usuarios u ON a.id_administrador = u.id_usuario
+    ORDER BY u.fecha_creacion DESC;
+END
+GO
+
+-- LISTAR ARCHIVOSEVALUACION
+CREATE OR ALTER PROC USP_Listar_ArchivosEvaluacion
+AS
+BEGIN
+    SELECT id_archivo,
+           id_evaluacion,
+           nombre_original,
+           ruta_archivo,
+           tipo_archivo,
+           fecha_subida
+    FROM archivos_evaluacion;
+END
+GO
+
+-- LISTAR ASISTENCIAS
+CREATE OR ALTER PROCEDURE USP_Listar_Asistencias
+AS
+BEGIN
+    SELECT id_asistencia,
+           id_curso,
+           id_estudiante,
+           fecha,
+           estado,
+           fecha_registro
+    FROM asistencia;
+END
+GO
+
+-- LISTAR AULAS
+CREATE OR ALTER PROCEDURE USP_Listar_Aulas
+AS
+BEGIN
+    SELECT id_aula,
+           nombre,
+           capacidad,
+           tipo,
+           estado
+    FROM aulas;
+END
+GO
+
+-- LISTAR BANNERS
+CREATE OR ALTER PROC USP_Listar_Banners
+AS
+BEGIN
+    SELECT id_banner,
+           titulo,
+           descripcion,
+           ruta_imagen,
+           fecha_inicio,
+           fecha_fin,
+           estado
+    FROM banners;
+END
+GO
+
+-- LISTAR CURSOS
+CREATE OR ALTER PROCEDURE USP_Listar_Cursos
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        id_curso,
+        nombre,
+        descripcion,
+        area
+    FROM cursos;
+END
+GO
+
+-- LISTAR CURSOSESTUDIANTE
+CREATE OR ALTER PROCEDURE USP_Listar_CursosEstudiante
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        ce.id_curso,
+        c.nombre AS nombre_curso,
+        ce.id_estudiante,
+        u.nombre + ' ' + u.apellido AS nombre_completo_estudiante
+    FROM curso_estudiante ce
+    INNER JOIN cursos c ON ce.id_curso = c.id_curso
+    INNER JOIN estudiantes e ON ce.id_estudiante = e.id_estudiante
+    INNER JOIN usuarios u ON e.id_estudiante = u.id_usuario
+    ORDER BY c.nombre, u.nombre;
+END
+GO
+
+-- LISTAR CURSOSPROFESOR
+CREATE OR ALTER PROCEDURE USP_Listar_CursosProfesor
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        cp.id_curso,
+        c.nombre AS nombre_curso,
+        cp.id_profesor,
+        u.nombre + ' ' + u.apellido AS nombre_completo_profesor,
+        cp.fecha_asignacion
+    FROM curso_profesor cp
+    INNER JOIN cursos c ON cp.id_curso = c.id_curso
+    INNER JOIN profesores p ON cp.id_profesor = p.id_profesor
+    INNER JOIN usuarios u ON p.id_profesor = u.id_usuario
+    ORDER BY c.nombre, u.nombre;
+END
+GO
+
+-- LISTAR ESTUDIANTES
+CREATE OR ALTER PROCEDURE USP_Listar_Estudiantes
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT 
+        e.id_estudiante,
+        e.matricula,
+        e.grado,
+        u.nombre,
+        u.apellido,
+        u.email,
+        u.estado,
+        u.fecha_creacion,
+	u.id_usuario
+    FROM estudiantes e
+    INNER JOIN usuarios u ON e.id_estudiante = u.id_usuario
+    ORDER BY u.fecha_creacion DESC;
+END
+GO
+
+-- LISTAR EVALUACIONES
+CREATE OR ALTER PROC USP_Listar_Evaluaciones
+AS
+BEGIN
+    SELECT id_evaluacion,
+           id_curso,
+           titulo,
+           descripcion,
+           tipo,
+           fecha,
+           puntaje_maximo,
+           porcentaje
+    FROM evaluaciones;
+END
+GO
+
+-- LISTAR HORARIOSCLASE
+CREATE OR ALTER PROC USP_Listar_HorariosClase
+AS
+BEGIN
+    SELECT h.id_horario,
+       h.id_curso,
+       c.nombre AS nombre_curso,
+       h.id_aula,
+       a.nombre AS nombre_aula,
+       h.dia_semana,
+       h.hora_inicio,
+       h.hora_fin
+FROM horarios_clase h
+INNER JOIN cursos c ON h.id_curso = c.id_curso
+INNER JOIN aulas a ON h.id_aula = a.id_aula;
+END
+GO
+
+-- LISTAR NOTAS
+CREATE OR ALTER PROCEDURE USP_Listar_Notas
+AS
+BEGIN
+    SELECT id_nota,
+           id_evaluacion,
+           id_estudiante,
+           puntaje_obtenido,
+           fecha_registro
+    FROM notas;
+END
+GO
+
+-- LISTAR PROFESORES
+CREATE OR ALTER PROCEDURE USP_Listar_Profesores
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        p.id_profesor,
+        p.especialidad,
+        u.nombre,
+        u.apellido,
+        u.email,
+        u.estado,
+        u.fecha_creacion,
+	u.id_usuario
+    FROM profesores p
+    INNER JOIN usuarios u ON p.id_profesor = u.id_usuario
+    ORDER BY u.fecha_creacion DESC;
+END
+GO
+
+-- LISTAR USUARIOS
+CREATE OR ALTER PROCEDURE USP_Listar_Usuarios
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        id_usuario,
+        nombre,
+        apellido,
+        email,
+	estado
+    FROM usuarios
+    ORDER BY fecha_creacion DESC;
+END
+GO
+
+-- OBTENER ADMINISTRADOR POR ID
+CREATE OR ALTER PROCEDURE USP_Obtener_AdministradorPorID
+    @IdAdministrador INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        a.id_administrador,    -- índice 0
+        u.nombre,              -- índice 1
+        u.apellido,            -- índice 2
+        u.email,               -- índice 3
+        u.estado,              -- índice 4
+        u.fecha_creacion,      -- índice 5
+        u.id_usuario,          -- índice 6
+        a.descripcion          -- índice 7
+    FROM administradores a
+    INNER JOIN usuarios u ON a.id_administrador = u.id_usuario
+    WHERE a.id_administrador = @IdAdministrador;
+END
+GO
+
+-- OBTENER CURSO POR ID
+CREATE OR ALTER PROCEDURE USP_Obtener_CursoPorID
+    @IdCurso INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        c.id_curso,
+        c.nombre,
+        c.descripcion,
+        c.area
+    FROM cursos c
+    WHERE c.id_curso = @IdCurso;
+END
+GO
+
+-- OBTENER CURSOPROFESOR POR ID
+CREATE OR ALTER PROCEDURE USP_Obtener_CursoProfesorPorID
+    @IdCurso INT,
+    @IdProfesor INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        cp.id_curso,
+        c.nombre AS nombre_curso,
+        cp.id_profesor,
+        u.nombre + ' ' + u.apellido AS nombre_completo_profesor,
+        cp.fecha_asignacion
+    FROM curso_profesor cp
+    INNER JOIN cursos c ON cp.id_curso = c.id_curso
+    INNER JOIN profesores p ON cp.id_profesor = p.id_profesor
+    INNER JOIN usuarios u ON p.id_profesor = u.id_usuario
+    WHERE cp.id_curso = @IdCurso AND cp.id_profesor = @IdProfesor;
+END
+GO
+
+-- OBTENER ESTUDIANTE POR ID
+CREATE OR ALTER PROCEDURE USP_Obtener_EstudiantePorID
+    @IdEstudiante INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        e.id_estudiante,       -- índice 0
+        e.matricula,           -- índice 1
+        e.grado,               -- índice 2
+        u.nombre,              -- índice 3
+        u.apellido,            -- índice 4
+        u.email,               -- índice 5
+        u.estado,              -- índice 6
+        u.fecha_creacion,      -- índice 7
+        u.id_usuario           -- índice 8
+    FROM estudiantes e
+    INNER JOIN usuarios u ON e.id_estudiante = u.id_usuario
+    WHERE e.id_estudiante = @IdEstudiante;
+END
+GO
+
+-- OBTENER PROFESOR POR ID
+CREATE OR ALTER PROCEDURE USP_Obtener_ProfesorPorID
+    @IdProfesor INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        p.id_profesor,         -- índice 0
+        p.especialidad,        -- índice 1
+        u.nombre,              -- índice 2
+        u.apellido,            -- índice 3
+        u.email,               -- índice 4
+        u.estado,              -- índice 5
+        u.fecha_creacion,      -- índice 6
+        u.id_usuario           -- índice 7
+    FROM profesores p
+    INNER JOIN usuarios u ON p.id_profesor = u.id_usuario
+    WHERE p.id_profesor = @IdProfesor;
+END
+GO
+
+-- OBTENER USUARIO POR ID
+CREATE OR ALTER PROCEDURE USP_Obtener_UsuarioPorID
+    @IdUsuario INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT 
+        u.id_usuario,          -- índice 0
+        u.nombre,              -- índice 1
+        u.apellido,            -- índice 2
+        u.email,               -- índice 3
+        u.rol,                 -- índice 4
+        u.estado,              -- índice 5
+        u.fecha_creacion       -- índice 6
+    FROM usuarios u
+    WHERE u.id_usuario = @IdUsuario;
+END
+GO
+
+-- USUARIO LOGIN
+CREATE OR ALTER PROCEDURE USP_Usuario_Login
+    @Email        VARCHAR(120),
+    @PasswordHash VARCHAR(255)
+AS
+BEGIN
+    SET NOCOUNT ON
+    SELECT 
+        u.id_usuario,
+        u.nombre,
+        u.apellido,
+        u.email,
+        u.rol,            -- 'administrador' | 'profesor' | 'estudiante'
+        u.estado,         -- 'activo' | 'inactivo'
+        u.fecha_creacion
+    FROM dbo.usuarios AS u
+    WHERE u.email = @Email
+      AND u.password_hash = @PasswordHash
+      AND u.estado = 'activo';
+END
+GO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

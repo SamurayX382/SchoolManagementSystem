@@ -1,0 +1,51 @@
+﻿@model List<Colegio.BL.BE.NotaBE>
+
+@{
+    ViewBag.Title = "Notas del Curso";
+    var estudiante = ViewBag.Estudiante as Colegio.BL.BE.EstudianteBE;
+    var curso = ViewBag.Curso as Colegio.BL.BE.CursoBE;
+}
+
+<h2>Notas de @estudiante.usuariosBE.nombres @estudiante.usuariosBE.apellidos</h2>
+<h4>Curso: @curso.nombre</h4>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">
+        No tienes notas registradas en este curso.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Evaluación</th>
+                <th>Tipo</th>
+                <th>Puntaje Obtenido</th>
+                <th>Puntaje Máximo</th>
+                <th>Porcentaje</th>
+                <th>Fecha Evaluación</th>
+                <th>Fecha Registro</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var nota in Model)
+            {
+                <tr>
+                    <td>@nota.evaluacionBE.titulo</td>
+                    <td>@nota.evaluacionBE.tipo</td>
+                    <td>
+                        <span class="badge bg-primary">
+                            @nota.puntajeObtenido
+                        </span>
+                    </td>
+                    <td>@nota.evaluacionBE.puntajeMaximo</td>
+                    <td>@nota.evaluacionBE.porcentaje %</td>
+                    <td>@nota.evaluacionBE.fecha.ToShortDateString()</td>
+                    <td>@nota.fechaRegistro.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

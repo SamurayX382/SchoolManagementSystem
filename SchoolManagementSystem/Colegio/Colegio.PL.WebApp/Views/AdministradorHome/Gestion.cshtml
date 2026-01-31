@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Gestión - Administrador";
+}
+
+<h2 class="mb-4">Gestión del Sistema</h2>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <a asp-controller="Banner" asp-action="Index" class="text-decoration-none">
+            <div class="card text-center shadow-sm p-5" style="min-height: 220px;">
+                <i class="bi bi-image fs-1 text-primary mb-3"></i>
+                <h4 class="fw-bold">Gestionar Banners</h4>
+                <p class="text-muted">Eventos y anuncios del colegio</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-controller="Curso" asp-action="Index" class="text-decoration-none">
+            <div class="card text-center shadow-sm p-5" style="min-height: 220px;">
+                <i class="bi bi-journal-text fs-1 text-success mb-3"></i>
+                <h4 class="fw-bold">Gestionar Cursos</h4>
+                <p class="text-muted">Cursos del colegio</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-controller="Administrador" asp-action="Index" class="text-decoration-none">
+            <div class="card text-center shadow-sm p-5" style="min-height: 220px;">
+                <i class="bi bi-person-badge fs-1 text-warning mb-3"></i>
+                <h4 class="fw-bold">Gestionar Administradores</h4>
+                <p class="text-muted">Administradores del Sistema</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-controller="Estudiante" asp-action="Index" class="text-decoration-none">
+            <div class="card text-center shadow-sm p-5" style="min-height: 220px;">
+                <i class="bi bi-person fs-1 text-info mb-3"></i>
+                <h4 class="fw-bold">Gestionar Estudiantes</h4>
+                <p class="text-muted">Estudiantes del Colegio</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-controller="Profesor" asp-action="Index" class="text-decoration-none">
+            <div class="card text-center shadow-sm p-5" style="min-height: 220px;">
+                <i class="bi bi-person-workspace fs-1 text-danger mb-3"></i>
+                <h4 class="fw-bold">Gestionar Profesores</h4>
+                <p class="text-muted">Profesores del Colegio</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-controller="Aula" asp-action="Index" class="text-decoration-none">
+            <div class="card text-center shadow-sm p-5" style="min-height: 220px;">
+                <i class="bi bi-door-open fs-1 text-secondary mb-3"></i>
+                <h4 class="fw-bold">Gestionar Aulas</h4>
+                <p class="text-muted">Aulas del Colegio</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-controller="HorarioClase" asp-action="Index" class="text-decoration-none">
+            <div class="card text-center shadow-sm p-5" style="min-height: 220px;">
+                <i class="bi bi-calendar-week fs-1 text-primary mb-3"></i>
+                <h4 class="fw-bold">Gestionar Horario de Clases</h4>
+                <p class="text-muted">Horario de clases del Colegio</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-controller="CursoEstudiante" asp-action="Index" class="text-decoration-none">
+            <div class="card text-center shadow-sm p-5" style="min-height: 220px;">
+                <i class="bi bi-people fs-1 text-success mb-3"></i>
+                <h4 class="fw-bold">Gestionar Cursos de Estudiantes</h4>
+                <p class="text-muted">Cursos de estudiantes</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-controller="CursoProfesor" asp-action="Index" class="text-decoration-none">
+            <div class="card text-center shadow-sm p-5" style="min-height: 220px;">
+                <i class="bi bi-person-video3 fs-1 text-warning mb-3"></i>
+                <h4 class="fw-bold">Gestionar Cursos de Profesores</h4>
+                <p class="text-muted">Cursos de profesores</p>
+            </div>
+        </a>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+﻿@model List<Colegio.BL.BE.EstudianteBE>
+@{
+    ViewData["Title"] = "Lista de Alumnos";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary fw-bold">👥 Lista de Alumnos del Curso</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">No hay alumnos registrados en este curso.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID Alumno</th>
+                    <th>Nombre Completo</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var alumno in Model)
+                {
+                    var nombreCompleto = alumno.usuariosBE != null
+                    ? alumno.usuariosBE.nombres + " " + alumno.usuariosBE.apellidos
+                    : "Sin nombre";
+
+                    <tr>
+                        <td>@alumno.estudianteID</td>
+                        <td>@nombreCompleto</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <div class="mt-3">
+        <a asp-controller="EstudianteHome"
+           asp-action="VerDetalleCurso"
+           asp-route-id="@ViewBag.IdCurso"
+           class="btn btn-outline-primary">
+            ← Volver al Curso
+        </a>
+    </div>
+</div>

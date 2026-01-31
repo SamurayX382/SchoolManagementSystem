@@ -1,0 +1,67 @@
+﻿@model Colegio.BL.BE.EstudianteBE
+@{
+    ViewData["Title"] = "Editar Estudiante";
+}
+
+<h2 class="mb-4">Editar Estudiante</h2>
+
+<!-- Bloque de alerta para mostrar todos los errores de ModelState -->
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<form asp-action="Edit" method="post" class="needs-validation" novalidate>
+    <!-- IDs ocultos -->
+    <input type="hidden" asp-for="estudianteID" />
+    <input type="hidden" asp-for="usuariosBE.usuarioID" />
+
+    <!-- Datos de Usuario -->
+    <div class="mb-3">
+        <label asp-for="usuariosBE.nombres" class="form-label">Nombres</label>
+        <input asp-for="usuariosBE.nombres" class="form-control" />
+        <span asp-validation-for="usuariosBE.nombres" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="usuariosBE.apellidos" class="form-label">Apellidos</label>
+        <input asp-for="usuariosBE.apellidos" class="form-control" />
+        <span asp-validation-for="usuariosBE.apellidos" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="usuariosBE.email" class="form-label">Email</label>
+        <input asp-for="usuariosBE.email" class="form-control" type="email" />
+        <span asp-validation-for="usuariosBE.email" class="text-danger"></span>
+    </div>
+
+    <!-- Estado -->
+    <div class="mb-3">
+        <label asp-for="usuariosBE.estado" class="form-label">Estado</label>
+        <select asp-for="usuariosBE.estado" class="form-select">
+            <option value="Activo" selected="@(Model.usuariosBE.estado == Colegio.BL.BE.EstadoUsuario.Activo)">Activo</option>
+            <option value="Inactivo" selected="@(Model.usuariosBE.estado == Colegio.BL.BE.EstadoUsuario.Inactivo)">Inactivo</option>
+        </select>
+        <span asp-validation-for="usuariosBE.estado" class="text-danger"></span>
+    </div>
+
+    <!-- Datos específicos de Estudiante -->
+    <div class="mb-3">
+        <label asp-for="grado" class="form-label">Grado</label>
+        <input asp-for="grado" class="form-control" />
+        <span asp-validation-for="grado" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-success">Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+

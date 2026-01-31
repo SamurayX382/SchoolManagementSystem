@@ -1,0 +1,131 @@
+﻿@model List<Colegio.BL.BE.ProfesorBE>
+@{
+    ViewData["Title"] = "Gestión de Profesores";
+}
+
+<h2 class="mb-4">Gestión de Profesores</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div class="toast show align-items-center bg-success text-white border-0"
+             role="alert"
+             data-bs-delay="3000">
+            <div class="toast-body">
+                @TempData["Success"]
+            </div>
+        </div>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div class="toast show align-items-center bg-danger text-white border-0"
+             role="alert"
+             data-bs-delay="3000">
+            <div class="toast-body">
+                @TempData["Error"]
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Botón Registrar Profesor -->
+<a asp-action="Create" class="btn btn-primary mb-3">Registrar Profesor</a>
+
+<!-- Tabla de profesores -->
+<table class="table table-striped table-bordered shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Especialidad</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Email</th>
+            <th>Estado</th>
+            <th>Fecha Creación</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var prof in Model)
+        {
+            <tr>
+                <td>@prof.profesorID</td>
+                <td>@prof.especialidad</td>
+                <td>@prof.usuariosBE.nombres</td>
+                <td>@prof.usuariosBE.apellidos</td>
+                <td>@prof.usuariosBE.email</td>
+                <td>@prof.usuariosBE.estado</td>
+                <td>@prof.usuariosBE.fechaCreacion.ToString("dd/MM/yyyy")</td>
+                <td class="text-center">
+                    <a asp-action="Edit"
+                       asp-route-id="@prof.profesorID"
+                       class="btn btn-sm btn-warning me-2">
+                        Actualizar
+                    </a>
+
+                    <button type="button"
+                            class="btn btn-sm btn-danger"
+                            data-bs-toggle="modal"
+                            data-bs-target="@($"#deleteModal{prof.profesorID}")">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>
+
+            <!-- Modal de confirmación -->
+            <div class="modal fade"
+                 id="@($"deleteModal{prof.profesorID}")"
+                 tabindex="-1"
+                 aria-labelledby="@($"deleteModalLabel{prof.profesorID}")"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title"
+                                id="@($"deleteModalLabel{prof.profesorID}")">
+                                Confirmar eliminación
+                            </h5>
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Cerrar"></button>
+                        </div>
+
+                        <div class="modal-body text-center">
+                            <p>
+                                ¿Seguro que deseas eliminar al profesor
+                                <strong>"@prof.usuariosBE.nombres @prof.usuariosBE.apellidos"</strong>?
+                            </p>
+                            <p class="text-muted">
+                                Especialidad: @prof.especialidad <br />
+                                Email: @prof.usuariosBE.email
+                            </p>
+                        </div>
+
+                        <div class="modal-footer">
+                            <form asp-action="Delete"
+                                  asp-route-id="@prof.profesorID"
+                                  method="post">
+                                <button type="submit" class="btn btn-danger">
+                                    Eliminar
+                                </button>
+                            </form>
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Cancelar
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,53 @@
+﻿@model Colegio.BL.BE.ArchivoEvaluacionBE
+@{
+    ViewData["Title"] = "Editar Archivo de Evaluación";
+}
+
+<h2 class="mb-4">Editar Archivo de Evaluación</h2>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="IdArchivo" />
+
+    <div class="mb-3">
+        <label asp-for="evaluacionBE" class="form-label">Evaluación</label>
+        <select asp-for="evaluacionBE.evaluacionID" class="form-select" asp-items="ViewBag.ListaEvaluaciones">
+            <option value="">-- Seleccionar Evaluación --</option>
+        </select>
+        <span asp-validation-for="evaluacionBE" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NombreOriginal" class="form-label">Nombre del Archivo</label>
+        <input asp-for="NombreOriginal" class="form-control" />
+        <span asp-validation-for="NombreOriginal" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RutaArchivo" class="form-label">Archivo</label>
+        <input asp-for="RutaArchivo" type="file" class="form-control" />
+        <span asp-validation-for="RutaArchivo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TipoArchivo" class="form-label">Tipo de Archivo</label>
+        <input asp-for="TipoArchivo" class="form-control" />
+        <span asp-validation-for="TipoArchivo" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-success">Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

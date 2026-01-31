@@ -1,0 +1,35 @@
+﻿@model Colegio.BL.BE.NotaBE
+@{
+    ViewData["Title"] = "Registrar Nota";
+}
+
+<h2>Registrar Nota</h2>
+
+<form asp-action="CreateNota" method="post">
+    <input type="hidden" asp-for="estudianteBE.estudianteID" />
+    <input type="hidden" name="idCurso" value="@ViewBag.IdCurso" />
+
+    <div class="mb-3">
+        <label class="form-label">Evaluación</label>
+        <select asp-for="evaluacionBE.evaluacionID" class="form-select">
+            <option value="">-- Seleccione evaluación --</option>
+            @foreach (var eval in ViewBag.Evaluaciones as List<Colegio.BL.BE.EvaluacionBE>)
+            {
+                <option value="@eval.evaluacionID">@eval.titulo</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Puntaje Obtenido</label>
+        <input asp-for="puntajeObtenido" class="form-control" type="number" step="0.01" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha Registro</label>
+        <input asp-for="fechaRegistro" class="form-control" type="date" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="VerDetalle" asp-route-id="@ViewBag.IdCurso" class="btn btn-secondary">Cancelar</a>
+</form>

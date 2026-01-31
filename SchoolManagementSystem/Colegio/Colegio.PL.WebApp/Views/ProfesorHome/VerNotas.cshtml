@@ -1,0 +1,59 @@
+﻿@model List<Colegio.BL.BE.NotaBE>
+@{
+    ViewData["Title"] = "Ver Notas";
+    var curso = ViewBag.Curso as Colegio.BL.BE.CursoBE;
+    var estudiante = ViewBag.Estudiante as Colegio.BL.BE.EstudianteBE;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 fw-bold">
+        Notas de @estudiante?.usuariosBE?.nombres @estudiante?.usuariosBE?.apellidos
+        en el curso <strong>@curso?.nombre</strong>
+    </h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-bordered table-hover shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th class="fw-bold">Evaluación</th>
+                    <th class="fw-bold">Tipo</th>
+                    <th class="fw-bold">Puntaje Máx</th>
+                    <th class="fw-bold">Puntaje Obtenido</th>
+                    <th class="fw-bold">Porcentaje</th>
+                    <th class="fw-bold">Fecha Evaluación</th>
+                    <th class="fw-bold">Fecha Registro</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var nota in Model)
+                {
+                    <tr>
+                        <td>@nota.evaluacionBE?.titulo</td>
+                        <td>@nota.evaluacionBE?.tipo</td>
+                        <td>@nota.evaluacionBE?.puntajeMaximo</td>
+                        <td>@nota.puntajeObtenido</td>
+                        <td>@string.Format("{0:0.##} %", nota.evaluacionBE?.porcentaje)</td>
+                        <td>@nota.evaluacionBE?.fecha.ToString("dd/MM/yyyy")</td>
+                        <td>@nota.fechaRegistro.ToString("dd/MM/yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No se encontraron notas registradas para este estudiante en el curso seleccionado.
+        </div>
+    }
+
+    <div class="mt-3">
+        <a asp-controller="ProfesorHome"
+           asp-action="ListarAlumnos"
+           asp-route-id="@curso?.cursoID"
+           class="btn btn-secondary">
+            ← Volver a Alumnos
+        </a>
+    </div>
+</div>

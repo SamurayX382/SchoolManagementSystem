@@ -1,0 +1,126 @@
+﻿@model List<Colegio.BL.BE.EvaluacionBE>
+@{
+    ViewData["Title"] = "Gestión de Evaluaciones";
+}
+
+<h2 class="mb-4">Gestión de Evaluaciones</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div class="toast show align-items-center bg-success text-white border-0"
+             role="alert"
+             data-bs-delay="3000">
+            <div class="toast-body">
+                @TempData["Success"]
+            </div>
+        </div>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div class="toast show align-items-center bg-danger text-white border-0"
+             role="alert"
+             data-bs-delay="3000">
+            <div class="toast-body">
+                @TempData["Error"]
+            </div>
+        </div>
+    </div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">Registrar Evaluación</a>
+
+<table class="table table-striped table-bordered shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Tipo</th>
+            <th>Fecha</th>
+            <th>Puntaje Máximo</th>
+            <th>Porcentaje</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var eval in Model)
+        {
+            <tr>
+                <td>@eval.evaluacionID</td>
+                <td>@eval.titulo</td>
+                <td>@eval.descripcion</td>
+                <td>@eval.tipo</td>
+                <td>@eval.fecha.ToShortDateString()</td>
+                <td>@eval.puntajeMaximo</td>
+                <td>@eval.porcentaje</td>
+                <td class="text-center">
+                    <a asp-action="Edit"
+                       asp-route-id="@eval.evaluacionID"
+                       class="btn btn-sm btn-warning me-2">
+                        Actualizar
+                    </a>
+
+                    <button type="button"
+                            class="btn btn-sm btn-danger"
+                            data-bs-toggle="modal"
+                            data-bs-target="@($"#deleteModal{eval.evaluacionID}")">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>
+
+            <div class="modal fade"
+                 id="@($"deleteModal{eval.evaluacionID}")"
+                 tabindex="-1"
+                 aria-labelledby="@($"deleteModalLabel{eval.evaluacionID}")"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title"
+                                id="@($"deleteModalLabel{eval.evaluacionID}")">
+                                Confirmar eliminación
+                            </h5>
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Cerrar"></button>
+                        </div>
+
+                        <div class="modal-body text-center">
+                            <p>
+                                ¿Seguro que deseas eliminar la evaluación
+                                <strong>"@eval.titulo"</strong>?
+                            </p>
+                            <p class="text-muted">
+                                Tipo: @eval.tipo
+                            </p>
+                        </div>
+
+                        <div class="modal-footer">
+                            <form asp-action="Delete"
+                                  asp-route-id="@eval.evaluacionID"
+                                  method="post">
+                                <button type="submit" class="btn btn-danger">
+                                    Eliminar
+                                </button>
+                            </form>
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Cancelar
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </tbody>
+</table>

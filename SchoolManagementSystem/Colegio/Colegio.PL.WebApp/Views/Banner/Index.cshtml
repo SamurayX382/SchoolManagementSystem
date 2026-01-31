@@ -1,0 +1,138 @@
+﻿@model List<Colegio.BL.BE.BannerBE>
+@{
+    ViewData["Title"] = "Gestión de Banners";
+}
+
+<h2 class="mb-4">Banners del Colegio</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div class="toast show align-items-center bg-success text-white border-0"
+             role="alert"
+             data-bs-delay="3000">
+            <div class="toast-body">
+                @TempData["Success"]
+            </div>
+        </div>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div class="toast show align-items-center bg-danger text-white border-0"
+             role="alert"
+             data-bs-delay="3000">
+            <div class="toast-body">
+                @TempData["Error"]
+            </div>
+        </div>
+    </div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-4">Agregar Banner</a>
+
+<div class="row">
+    @foreach (var banner in Model)
+    {
+        <div class="col-md-6 mb-4 d-flex">
+            <div class="card shadow-sm w-100 h-100">
+
+                <img src="@banner.RutaImagen"
+                     class="card-img-top"
+                     alt="@banner.Titulo"
+                     style="height: 250px; object-fit: cover;">
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">@banner.Titulo</h5>
+
+                    <p class="card-text">
+                        @banner.Descripcion
+                    </p>
+
+                    <p class="card-text">
+                        <small class="text-muted">
+                            Desde @banner.FechaInicio?.ToString("dd/MM/yyyy")
+                            hasta @banner.FechaFin?.ToString("dd/MM/yyyy")
+                        </small>
+                    </p>
+
+                    <!-- BOTONES SIEMPRE ABAJO -->
+                    <div class="d-flex justify-content-end mt-auto">
+                        <a asp-action="Edit"
+                           asp-route-id="@banner.IdBanner"
+                           class="btn btn-sm btn-warning me-2">
+                            Actualizar
+                        </a>
+
+                        <button type="button"
+                                class="btn btn-sm btn-danger"
+                                data-bs-toggle="modal"
+                                data-bs-target="@($"#deleteModal{banner.IdBanner}")">
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Modal de confirmación -->
+        <div class="modal fade"
+             id="@($"deleteModal{banner.IdBanner}")"
+             tabindex="-1"
+             aria-labelledby="@($"deleteModalLabel{banner.IdBanner}")"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title"
+                            id="@($"deleteModalLabel{banner.IdBanner}")">
+                            Confirmar eliminación
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Cerrar"></button>
+                    </div>
+
+                    <div class="modal-body text-center">
+                        <p>
+                            ¿Seguro que deseas eliminar el banner
+                            <strong>"@banner.Titulo"</strong>?
+                        </p>
+
+                        <!-- Preview de imagen -->
+                        <img src="@banner.RutaImagen"
+                             alt="@banner.Titulo"
+                             class="img-fluid rounded shadow-sm mt-3"
+                             style="max-height: 300px; object-fit: cover;">
+                    </div>
+
+                    <div class="modal-footer">
+                        <form asp-action="Delete"
+                              asp-route-id="@banner.IdBanner"
+                              method="post">
+                            <button type="submit" class="btn btn-danger">
+                                Eliminar
+                            </button>
+                        </form>
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+
